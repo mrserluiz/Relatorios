@@ -1,10 +1,10 @@
-# AeternumCustomPortal 0.5.4
+# AeternumCustomPortal 0.5.5
 
-Addon de portais para Paper 26.2 / Java 25. Usa mundos já carregados pelo AeternumSeasons ou outro gerenciador; não cria/carrega dimensões nem depende de caminhos antigos de saves. O módulo fica em `ethercraft-custom` para manter seu histórico.
+Addon de portais para Paper 26.3 / Java 25. Usa mundos já carregados pelo AeternumSeasons ou outro gerenciador; não cria/carrega dimensões nem depende de caminhos antigos de saves. O módulo fica em `ethercraft-custom` para manter seu histórico.
 
 ## Instalação e atualização
 
-Pare o servidor, substitua o JAR anterior por `aeternum-custom-portal-0.5.4.jar` e reinicie. Não mantenha o EtherCraftCustom antigo instalado. Mantenha features Frost/Heat do Aeternum habilitadas para ele carregar os mundos.
+Pare o servidor, substitua o JAR anterior por `aeternum-custom-portal-0.5.5.jar` e reinicie. Não mantenha o EtherCraftCustom antigo instalado. Mantenha features Frost/Heat do Aeternum habilitadas para ele carregar os mundos.
 
 A configuração ativa está em **plugins/AeternumCustomPortal/portal-types.yaml**; `config.yml` controla integração, retorno automático e posicionamento. Configurações personalizadas não são sobrescritas. Na primeira migração EtherCraftCustom → AeternumCustomPortal, os três YAMLs antigos são copiados somente se a pasta nova não existe; ajuste os destinos antigos para aeternum_frost/aeternum_heat.
 
@@ -66,7 +66,7 @@ Comandos `/acp` (aliases aeternumportal/ethercraft): status, worlds, types, relo
 
 `mvn --batch-mode --file ethercraft-custom/pom.xml clean verify`
 
-Workflow usa Java 25 e publica AeternumCustomPortal-0.5.4-Paper26.2. Testes incluem leitura/edição/releitura do YAML real em disco, escalas/coordenadas positivas/negativas, borda, rejeição de portais distantes do ponto correspondente, terreno, geometria, limpeza, autorização, geometria/validade da piscina, plano de retorno horizontal e compatibilidade de YAML antigo. Não foi executado um servidor Paper real; validar a build com o Aeternum/WorldGuard instalados, incluindo viagem, retorno, quebra/reativação e reload. O fluxo de criação e posicionamento corresponde à intenção do Nether, mas o addon mantém formatos fixos (vertical 4×5 ou piscina horizontal 4×4) e vínculos um-a-um; não reproduz toda a implementação interna do Vanilla.
+Workflow usa Java 25 e publica AeternumCustomPortal-0.5.5-Paper26.3. Testes incluem leitura/edição/releitura do YAML real em disco, escalas/coordenadas positivas/negativas, borda, rejeição de portais distantes do ponto correspondente, terreno, geometria, limpeza, autorização, geometria/validade da piscina, plano de retorno horizontal e compatibilidade de YAML antigo. Não foi executado um servidor Paper real; validar a build com o Aeternum/WorldGuard instalados, incluindo viagem, retorno, quebra/reativação e reload. O fluxo de criação e posicionamento corresponde à intenção do Nether, mas o addon mantém formatos fixos (vertical 4×5 ou piscina horizontal 4×4) e vínculos um-a-um; não reproduz toda a implementação interna do Vanilla.
 
 
 ## Diagnósticos e idiomas (0.5.0)
@@ -171,3 +171,6 @@ permanecem. Portais já desativados por falta de flores precisam ser reparados e
 ### Reutilização de portais próximos (0.5.4)
 Na primeira travessia de uma entrada sem vínculo, um portal compatível e seguro a até 5 blocos (distância 3D das coordenadas correspondentes) é priorizado, mesmo que já esteja vinculado. O retorno passa a levar à entrada mais nova; a entrada anterior permanece construída, mas perde o vínculo. Fora dessa distância, a busca habitual reaproveita apenas portais sem vínculo. Não é necessário reconstruir o destino.
 A ordem de registro é preservada após reiniciar: atravessar uma entrada antiga não toma de volta o retorno de uma entrada mais nova.
+
+### Paper 26.3 (0.5.5)
+API de compilação atualizada para `26.3.build.218-stable`, com Java 25 e `api-version: 26.3`. Preserve a pasta `plugins/AeternumCustomPortal`: definições, idiomas e vínculos existentes continuam usando o mesmo formato. Substitua somente o JAR com o servidor parado. Esta build requer Paper 26.3 ou posterior; mantenha o JAR 0.5.4 para servidores 26.2.

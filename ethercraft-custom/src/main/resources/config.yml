@@ -1,4 +1,4 @@
-# Paper 26.2 / Java 25. World generation/loading is owned by Aeternum or another manager.
+# Paper 26.3 / Java 25. World generation/loading is owned by Aeternum or another manager.
 # Portals, activation and loaded world destinations: portal-types.yaml.
 aeternum:
   # Disable only the known Aeternum portal listeners, preserving generation/seasons/mobs.
